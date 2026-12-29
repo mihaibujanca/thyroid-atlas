@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thyroid Atlas · Hashimoto’s thyroiditis</title>
+<style>/*CSS*/</style></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 42 42" width="38" fill="none" stroke="currentColor" stroke-width="1.8"><path id="wing" d="M21 25C14 26 15 38 8 34C2 31 1 11 5 7C9 3 17 10 18 17Q18 20 21 20M9 10Q6 16 9 27M12 14Q11 19 13 24"/><use href="#wing" transform="translate(42) scale(-1 1)"/></svg>Thyroid Atlas</div>
+<nav class="switch"><button id="tour" data-do="tour"><i i="book"></i>Guided tour</button><button id="sand" data-do="sand"><i i="sliders"></i>Sandbox</button></nav>
+<div class="links"><button data-do="sym"><i i="body"></i>Symptoms</button><button data-do="sources" aria-label="Model and sources"><i i="library"></i><span>Model &amp; sources</span></button></div>
+</header>
+<main>
+<section id="left"></section>
+<section class="visual" aria-label="Interactive biological illustration">
+<div id="space"><canvas id="scene" width="1400" height="1400"></canvas><div id="overlay"></div></div>
+<div class="switch" id="scales"></div>
+</section>
+<aside id="labs">
+<div class="labhead"><i i="pulse"></i>Blood tests<span class="live"><b></b> LIVE</span></div>
+<div id="rows"></div>
+<button class="trends" data-do="labs"><i i="chart"></i> Explore lab trends <i i="up"></i></button>
+</aside>
+</main>
+<footer>
+<div class="transport"><button id="play" data-do="play" aria-label="Play simulation"></button><button id="speed" data-do="speed" title="Change playback speed">1×</button><button data-do="reset" title="Rewind to day zero" aria-label="Rewind to day zero"><i i="reset"></i></button></div>
+<div class="time">
+<div class="timehead"><strong>Disease timeline</strong><span id="stage"></span><span id="clock"></span></div>
+<div class="rail"><div id="ticks"></div><input id="time" type="range" min="0" max="1825" step="1" aria-label="Simulation day"></div>
+<div id="years"></div>
+</div>
+</footer>
+<dialog id="panel" aria-labelledby="modalTitle"><div id="inside"></div></dialog>
+<script>
+/*SCRIPTS*/
+</script></body></html>

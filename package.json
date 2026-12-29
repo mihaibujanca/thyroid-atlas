@@ -1,0 +1,11 @@
+{
+  "name": "thyroid-atlas",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "node tests/course.cjs && node tests/simulation.cjs && node tests/mobile.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

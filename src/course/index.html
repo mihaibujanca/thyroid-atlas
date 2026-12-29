@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thyroid Atlas · Why do we need a thyroid?</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a href="#reading" class="skip">Skip to chapter</a>
+<header>
+ <button class="hamburger" aria-label="Course contents" data-open="contents"><i data-i="menu"></i></button>
+ <button class="brand" data-open="overview" aria-label="Thyroid Atlas overview">
+ <svg viewBox="0 0 42 40" width="38" height="38" aria-hidden="true"><g id="symbol" fill="currentColor"><path d="M22 18Q18 19 16 11C13 3 8 0 5 5Q-1 16 5 30C9 39 15 34 17 28Q18 24 22 24Z"/><path d="M7 6Q5 23 11 31M10 10Q11 18 15 23" fill="none" stroke="#fdfcf8" stroke-width="1.45" stroke-linecap="round"/></g><use href="#symbol" transform="translate(42) scale(-1 1)"/></svg>
+ <span>Thyroid Atlas</span></button>
+ <nav aria-label="Study tools">
+ <button data-open="map" aria-label="System map"><i data-i="map"></i><span>System map</span></button>
+ <button data-open="dictionary" aria-label="Glossary"><i data-i="book"></i><span>Glossary</span></button>
+ <button data-open="sources" aria-label="Sources"><i data-i="library"></i><span>Sources</span></button>
+ <button data-open="settings" class="font" aria-label="Reading settings">Aa</button>
+ </nav>
+ <div id="readingline"></div>
+</header>
+<aside aria-label="Course outline" id="toc"></aside>
+<main id="reading">
+<article>
+<div class="hero" id="start">
+ <div class="opening"><div class="cap chapter">Chapter 01 <em></em> Purpose</div>
+ <h1>Why do we need a thyroid?</h1>
+ <p>Thyroid hormones help regulate <strong>how much work cells perform</strong> and <strong>how much work they’re equipped to do</strong>. If cells already regulate their own energy use, why do they need that signal?</p>
+ </div>
+ <figure class="neck">
+ <img src="NECKDATA" width="510" height="390" alt="Front view of the neck. Two lobes of the thyroid wrap around the upper windpipe, below the voice box.">
+ <svg viewBox="0 0 510 390" aria-hidden="true"><path d="M274 89L344 51H378M303 202L363 175H378M258 308L353 325H378" fill="none" stroke="#4b655f" stroke-width="1.3"/><g stroke="#fffef8" stroke-width="1.8" fill="#26473f"><circle cx="274" cy="89" r="4.4"/><circle cx="303" cy="202" r="4.4"/><circle cx="258" cy="308" r="4.4"/></g></svg>
+ <button data-term="Larynx" style="top:13.08%">Larynx</button><button data-term="Thyroid gland" class="warm" style="top:44.87%">Thyroid<br>gland</button><button data-term="Trachea" style="top:83.33%">Trachea</button>
+ </figure>
+</div>
+
+<section class="unit" id="local">
+ <h2><span>1.1</span>What can a cell regulate on its own?</h2>
+ <p>Even when you’re sitting still, your heart spends energy on every beat. Stand up and climb a flight of stairs. Your muscles need more blood, your heart speeds up, and its cells have to supply energy faster.</p>
+ <p>Here’s the part your heart cells can handle locally. They use a molecule called <button data-term="ATP">ATP</button> to contract and relax. As they spend it faster, they speed up the reactions that replenish it. A healthy heart can do this while keeping the amount of ATP in its cells remarkably steady. <button data-ref="0">Source ↗</button></p>
+ <figure class="experiment beats">
+ <div class="fighead"><h3>Same ATP level, different workloads</h3></div>
+ <p>Change the heart rate. Assume each beat costs the same amount of ATP and the cells have enough fuel and oxygen to keep up.</p>
+ <div class="ratecontrol"><label for="rate">Heart rate</label><input id="rate" type="range" min="60" max="120" step="10" value="60"><output for="rate" id="rateval"></output></div>
+ <div id="beatmarks" aria-hidden="true"></div>
+ <div class="compare">
+ <div><span>ATP used per minute</span><div><b id="spent"></b></div><output id="spentval"></output></div>
+ <div><span>ATP made per minute</span><div><b id="made"></b></div><output id="madeval"></output></div>
+ </div>
+ <div id="beatnote" aria-live="polite"></div>
+ <small>Rates are relative to 60 beats/min. This example isolates the effect of frequency. In a real heart, pressure and the amount of blood pumped per beat also affect the cost.</small>
+ </figure>
+ <p>Now imagine the heart beats too slowly to deliver enough blood to your legs. Each heart cell could still replace every molecule of ATP it uses. <strong>The cell’s energy balance could be perfect while the body’s needs go unmet.</strong></p>
+ <p>Matching ATP supply to the current workload solves one problem. Setting that workload and preparing the heart to handle it are separate problems. That’s where signals from outside the cell matter.</p>
+ <details class="deeper"><summary>How does a cell know to make more ATP?</summary><div>
+ <p>When a cell uses ATP, it produces ADP and inorganic phosphate. Both can help drive ATP production in <button data-term="Mitochondria">mitochondria</button>. The calcium signal that triggers contraction can also stimulate pathways that supply energy. In heart muscle, phosphocreatine helps buffer brief mismatches between ATP use and production.</p>
+ <p>These processes act together. There’s no need to wait for the cell to run low on ATP or for the thyroid to release a new burst of hormone. The exact contributions of the different mechanisms are still being studied. <button data-ref="1">Source ↗</button></p></div></details>
+</section>
+<section class="unit" id="coordination">
+ <h2><span>1.2</span>How does the heart know what your legs need?</h2>
+ <p>Think back to the slider. <strong>You chose the heart rate.</strong> The heart cells adjusted their ATP production to keep up. On the stairs, who moves the slider?</p>
+ <p>Your working leg muscles use more oxygen. Chemical changes around the muscle fibers cause nearby small arteries to widen, making it easier for blood to reach those fibers. But the legs share a circulation with the brain, the heart itself and every other organ.</p>
+ <p>Imagine the heart keeps pumping the same amount of blood each minute. That amount per minute is called <button data-term="Cardiac output">cardiac output</button>. If your legs take a bigger share, what happens to the supply everywhere else?</p>
+ <figure class="experiment flow">
+  <div class="fighead"><h3>One circulation, two adjustments</h3><button class="restart" id="flowreset"><i data-i="reset"></i>Reset</button></div>
+  <p>On this imaginary climb, the legs need 6 units of blood flow and other organs together need at least 5. Try widening the leg vessels first. Then increase the heart’s output.</p>
+  <div class="flowcontrols">
+   <div><span id="vlabel">Leg vessels</span><div class="seg" role="group" aria-labelledby="vlabel"><button data-widen="0">Resting width</button><button data-widen="1">Wider</button></div></div>
+   <div><span id="plabel">Heart output</span><div class="seg" role="group" aria-labelledby="plabel"><button data-pump="0">6 units</button><button data-pump="1">12 units</button></div></div>
+  </div>
+  <div id="flowresult" aria-live="polite">
+   <div class="routes">
+    <div><strong>Legs</strong><span id="legflow"></span><b id="legnumber"></b></div>
+    <div><strong>Other organs</strong><span id="bodyflow"></span><b id="bodynumber"></b></div>
+   </div>
+   <p id="flowwhy"></p>
+  </div>
+  <small>Each filled square is one unit delivered. An outline marks an unmet need. This is a thought experiment with invented units. The two settings isolate effects that normally overlap.</small>
+  <details><summary>How the example divides the flow</summary><div><p>The legs receive one sixth of the total at resting width and half with wider vessels. The remainder goes to other organs. These fractions and targets make the trade-off easy to see. Real blood flow also depends on pressure, the resistance of other vessels and how much oxygen each tissue extracts.</p></div></details>
+ </figure>
+ <p>In your body, several signals work together. They don’t have to wait for the heart to run low on ATP.</p>
+ <div class="chain" aria-label="Signals linking the brain, muscles, heart and blood vessels">
+  <div><i data-i="bolt"></i><h3>The brain anticipates the effort</h3><p>As the brain sends the command to move your legs, it also adjusts the nerves controlling your heart. Easing the braking effect of the vagus nerve lets your heart speed up as you start climbing.</p></div>
+  <div><i data-i="map"></i><h3>Muscles and arteries send feedback</h3><p>Sensory nerves report tension and chemical changes in working muscles. Stretch sensors in major arteries report changes in blood pressure. The brainstem uses these signals to adjust its instructions to the heart and blood vessels.</p></div>
+  <div><i data-i="clock"></i><h3>The heart and vessels respond together</h3><p>As effort rises, sympathetic nerves can make the heart beat faster and squeeze harder. They also narrow vessels in some less active regions. Together with widening in working muscle, this helps direct blood to your legs while maintaining arterial pressure. <button data-ref="3">Heart control ↗</button> <button data-ref="14">Blood flow ↗</button></p></div>
+ </div>
+ <p>We can now explain the rapid response to the stairs without asking the thyroid to do anything new. <strong>If the nerves can give the order, what determines how well the heart can carry it out?</strong></p>
+</section>
+
+<section class="unit" id="signal">
+ <h2><span>1.3</span>What does thyroid hormone change?</h2>
+ <p>At 60 beats per minute, the heart has one second to contract, relax and refill. At 120, it has half a second. A nerve signal can speed up the rhythm immediately. Whether the heart can keep up depends in part on the proteins already inside its cells.</p>
+ <p><strong>How did those proteins get there?</strong> Cells continually make and replace them. One of the signals that influences which proteins they make comes from the thyroid.</p>
+ <div class="chain" aria-label="How thyroid hormone influences the proteins in heart cells">
+  <div><i data-i="thyroid"></i><h3>The thyroid supplies a signal through the blood</h3><p>The gland releases two related <button data-term="Hormone">hormones</button>, mostly <button data-term="T4">T4</button> and a smaller amount of <button data-term="T3">T3</button>. Many tissues can convert T4 to T3. T3 is the form that binds most strongly to the receptors we’ll follow here.</p></div>
+  <div><i data-i="cell"></i><h3>Heart cells respond to T3</h3><p>Inside the cell, T3 binds to a <button data-term="Receptor">receptor</button>, a protein that helps control how strongly the cell reads particular genes. Over hours to days, this can change the mix of proteins the cell makes. <button data-ref="11">Source ↗</button></p></div>
+ </div>
+ <p>Two different jobs inside the heart illustrate why that matters.</p>
+ <div class="times">
+ <div><i data-i="clock"></i><h3>Work performed</h3><p>Specialized pacemaker cells initiate each beat. Thyroid hormone helps regulate their spontaneous rhythm. A faster rhythm means more contractions to pay for each minute, even at the same cost per beat. <button data-ref="2">Source ↗</button></p></div>
+ <div><i data-i="membrane"></i><h3>Capacity for work</h3><p>Heart muscle cells must relax so the heart can refill. T3 helps regulate the amount and activity of a calcium pump that helps them relax. Faster calcium removal helps the heart prepare for the next beat. <button data-ref="7">Source ↗</button></p></div>
+ </div>
+ <p>Put the two together. A faster heartbeat leaves less time to refill. The ability to relax quickly becomes particularly valuable. Having that capacity doesn’t force the heart to beat faster.</p>
+ <details class="deeper"><summary>How does a calcium pump help the heart relax?</summary><div><p>When calcium rises inside a heart muscle cell, it allows the contractile proteins to generate force. For relaxation, the calcium concentration there has to fall. A pump called <strong>SERCA2a</strong> spends ATP to move calcium back into a storage compartment called the sarcoplasmic reticulum.</p><p>T3 influences expression of SERCA2a and of phospholamban, a protein that can inhibit the pump. This gives thyroid hormone a way to influence how quickly calcium can be cleared. The amount of calcium released and signals from nerves also affect what the pump does during a particular beat. <button data-ref="7">Source ↗</button></p></div></details>
+ <aside class="logic"><h3>What if the nerve signal stays the same?</h3><p>Imagine the same climb and the same nerve signals, but fewer calcium pumps in your heart muscle cells. ATP is still plentiful. There’s a limit to how fast the remaining pumps can move calcium. A cell can replace every ATP molecule it uses and still relax too slowly. The signal to beat faster and the capacity to do so are two different things.</p></aside>
+</section>
+<section class="unit" id="tissues">
+ <h2><span>1.4</span>Why share a hormone across tissues?</h2>
+ <p>Return to the staircase. Your legs must contract and relax repeatedly. Your heart must pump enough blood to support them. The nervous system can change which muscle fibers it recruits and how fast your heart beats within seconds. Those commands act on proteins that took much longer to make.</p>
+ <p>The thyroid supplies both tissues with a common chemical signal through the blood. Follow T3 into each one and look for the difference between <strong>the instruction to act now</strong> and <strong>the ability to respond</strong>.</p>
+ <figure class="experiment responses">
+  <div class="fighead"><h3>One climb, two kinds of muscle</h3></div>
+  <div class="seg" id="muscles" role="group" aria-label="Muscle to examine"><button data-muscle="0" aria-pressed="true">Heart muscle</button><button data-muscle="1" aria-pressed="false">Leg muscle</button></div>
+  <div id="muscleroles" aria-live="polite"></div>
+ </figure>
+ <p>Why don’t all cells respond to the hormone in exactly the same way? They differ in how much hormone they take up, how much T4 they convert to T3, and which genes their receptors can influence. A shared supply leaves room for local control. <button data-ref="5">Source ↗</button></p>
+ <p>A gland that releases hormone into the blood gives the body a way to influence both tissues at once. Each can keep renewing its proteins under the influence of that signal, even between climbs. The nervous system can then recruit just the muscles you need for a particular step. Other signals, including training and nutrition, also shape what those muscles can do.</p>
+ <aside class="logic"><h3>What changes when you reach the landing?</h3><p>You stop climbing. Your legs need less blood, nerve activity changes and your heart begins to slow. You still have the calcium pumps and myosin you had a few seconds ago.</p><p>Now imagine the thyroid signal had been low for weeks. As proteins were replaced, the muscle cells could have ended up with a different mix. The same stairs and the same nerve commands could then produce a different response. That’s how a signal that hardly changes during the climb can still matter to every step.</p></aside>
+ <details class="deeper"><summary>What does the brain monitor to keep the supply steady?</summary><div><p>The pituitary gland releases <button data-term="TSH">TSH</button>, which stimulates the thyroid to make and release hormones. Thyroid hormone acts back on the pituitary and a brain region called the hypothalamus. If that feedback weakens, the pituitary usually sends more TSH.</p><p>This loop helps stabilize circulating hormone levels. It doesn’t monitor the ATP in each cell. That distinction will matter when we interpret a TSH blood test in Chapter 8. <button data-ref="6">Source ↗</button></p></div></details>
+ <details class="deeper"><summary>Does T3 do more than regulate muscle and energy use?</summary><div>
+ <p>Yes. Different cells can put the same signal to very different uses. These examples connect to cholesterol tests and development later in the course.</p>
+ <figure class="experiment responses">
+ <div class="fighead"><h3>Follow T3 into another tissue</h3></div>
+ <div class="seg" id="targets" role="group" aria-label="Other tissue"><button data-tissue="0" aria-pressed="true">Liver</button><button data-tissue="1" aria-pressed="false">Developing brain</button></div>
+ <div id="target" aria-live="polite"></div>
+ </figure></div></details>
+</section>
+<section class="unit" id="check">
+ <h2><span>1.5</span>Can you explain it back?</h2>
+ <p>You start up the stairs and your heart beats faster. Its ATP level hardly changes. Your circulating thyroid hormone levels can stay steady too. How can both ATP and thyroid hormone matter if neither level had to rise?</p>
+ <details class="deeper"><summary>Compare your explanation</summary><div><p>The heart spends ATP faster and replaces it faster. Nerves adjust the heartbeat, and changes in blood vessels help route the extra flow toward the working legs. Before the climb, thyroid hormone helped shape the proteins that let the heart and leg muscles respond. A steady hormone supply can have an ongoing effect.</p></div></details>
+ <div id="questions"></div>
+
+ <div class="bridge"><div class="cap">Next question · Chapter 02</div><h3>How can one molecule change what a cell does?</h3><p>We used the word “receptor” to connect T3 to a change in protein production. The next step is to open up that connection, from a physical binding event to a change in gene expression.</p>
+ <div class="actions"><button class="primary" data-open="chapter1">Preview signaling <i data-i="right"></i></button><button class="quiet" data-open="map">Review the system map</button></div></div>
+ <button class="toTop" data-go="start">Back to chapter start ↑</button>
+</section>
+</article>
+</main>
+<dialog id="panel" aria-labelledby="modalHeading"><div id="interior"></div></dialog>
+<script>/*JS*/</script>
+</body></html>
