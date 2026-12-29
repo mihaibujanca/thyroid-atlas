@@ -64,7 +64,9 @@ const { chromium } = require("playwright"),
     await click('[data-tissue="1"]');
     assert.ok((await read("#target")).includes("myelin"));
     await click("[data-open=map]");
-    await click('[data-map="1"]');
+    assert.equal(await read('[data-map="0"]'), "Hormone pathway");
+    await p.getByRole("button", { name: "Show hormone feedback loop" }).click();
+    assert.match(await read("#mapintro"), /pituitary/);
     assert.equal(await p.locator("#mapnodes button").count(), 7);
     await close();
     for (let [n, i] of [1, 2, 0].entries()) {

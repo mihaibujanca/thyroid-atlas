@@ -87,9 +87,12 @@ function content(a){
  if(a==='overview')return ['Thyroid Atlas','Course overview','<p>Follow normal thyroid function from the work of a single cell to the behavior of the whole system. Then use that model to reason about blood tests and disease.</p><p class="note">Chapter 01 is the full lesson. The other nine chapters open as previews. Chapter 10 also links to the original simulation.</p><div class="listing">'+chapters.map(([name,q],i)=>group(i)+'<button data-open="chapter'+i+'"><b>'+num(i)+'</b><span>'+name+'<small>'+q+'</small></span>'+icon('arrow')+'</button>').join('')+'</div>'];
  if(a==='dictionary')return ['Reference','Glossary','<input type="search" id="filter" placeholder="Find a term or concept" aria-label="Find a term or concept"><div id="terms"></div>'];
  if(a==='sources')return ['Reference','Sources','<p>Reading for this chapter and the course overview. The exercises simplify the physiology and do not estimate individual energy needs or thyroid function.</p>'+refs.map((_,i)=>sourceLink(i)).join('')];
- if(a==='map')return ['Thyroid physiology','System map','<p>Start at the gland, then follow the signal to a cell. Expand the control loop when you’re ready to ask what regulates the gland itself.</p><div class="seg"><button data-map="0" aria-pressed="true">Chapter 01</button><button data-map="1" aria-pressed="false">Add feedback</button></div><div id="mapnodes"></div>']
+ if(a==='map')return ['Thyroid physiology','System map','<div class="seg" role="group" aria-label="System map view"><button data-map="0" aria-pressed="true">Hormone pathway</button><button data-map="1" aria-pressed="false">Show hormone feedback loop</button></div><p id="mapintro" aria-live="polite"></p><div id="mapnodes"></div>']
 }
 function makeMap(full){
+ $('#mapintro').textContent=full
+  ? 'How does the brain regulate thyroid output? As thyroid hormone signaling rises, the pituitary usually releases less TSH. That reduces the stimulus to the thyroid.'
+  : 'How does a signal from the thyroid change what a cell does? Follow the hormone from the gland to a target cell.';
  $$('[data-map]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.map===full));
  $('#mapnodes').innerHTML=mapNodes.map(([n,d,ch],i)=>i<2&&!full?'':'<button '+(full?'data-open="chapter'+(ch-1)+'"':'data-go="'+(i===2?'start':i===6?'tissues':'signal')+'"')+'><span><strong>'+n+'</strong><small>'+d+'</small></span>'+icon('arrow')+'</button>').join('')+(full?'<div class="logic"><h3>↺ Negative feedback</h3><p>Thyroid hormone also acts on the pituitary and hypothalamus. A stronger thyroid hormone signal generally reduces TRH and TSH output, lowering the stimulus to the gland.</p></div>':'<p class="note">Select a step to find it in the chapter.</p>')
 }
