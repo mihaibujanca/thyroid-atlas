@@ -6,6 +6,10 @@ An interactive course about normal thyroid physiology. It starts with a puzzle. 
 
 ## Open the course
 
+**[Read the course online](https://mihaibujanca.github.io/thyroid-atlas/)** · [Explore the Hashimoto’s simulation](https://mihaibujanca.github.io/thyroid-atlas/Thyroid%20Atlas.html)
+
+### Offline use
+
 [Download the repository as a ZIP](https://github.com/mihaibujanca/thyroid-atlas/archive/refs/heads/main.zip), extract it, and open **`index.html`** in a browser. Keep **`Thyroid Atlas.html`** beside it so the link in Chapter 10 works. Both pages run offline without installation. External readings need an internet connection.
 
 ![Chapter 01 with the thyroid illustration, course outline and opening question](docs/chapter-01.jpg)
@@ -50,7 +54,7 @@ Each preview contains a guiding question and learning goals. The following work 
 
 ## Developing the course
 
-The two HTML pages at the repository root are generated and checked in so readers can open them immediately. Edit the sources, rebuild, and include the updated pages in the same commit.
+The two HTML pages at the repository root are generated and checked in so readers can open them immediately. GitHub Pages publishes the root of `main`. Edit the sources, rebuild, and include the updated pages in the same commit.
 
 | Location | Contents |
 | --- | --- |
