@@ -16,7 +16,10 @@ const refs=[
  ['Dermatologic manifestations of thyroid disease · Review','https://pmc.ncbi.nlm.nih.gov/articles/PMC10214500/'],
  ['Thyroid autoimmunity and the role of anti-thyroid antibodies','https://pmc.ncbi.nlm.nih.gov/articles/PMC5422478/'],
  ['Neuroendocrine causes of amenorrhea · An update','https://pmc.ncbi.nlm.nih.gov/articles/PMC4333037/'],
- ['Sodium coordination and transport by the sodium–iodide symporter','https://pmc.ncbi.nlm.nih.gov/articles/PMC5027462/']
+ ['Sodium coordination and transport by the sodium–iodide symporter','https://pmc.ncbi.nlm.nih.gov/articles/PMC5027462/'],
+ ['Thyroxine structure · ChEBI','https://www.ebi.ac.uk/chebi/CHEBI%3A30660'],
+ ['Triiodothyronine structure · PubChem','https://pubchem.ncbi.nlm.nih.gov/compound/L-Triiodothyronine'],
+ ['Thyroid function tests · American Thyroid Association','https://www.thyroid.org/thyroid-function-tests/']
 ];
 const articles={
 immune:['Loss of immune tolerance','Normally, immune checkpoints keep lymphocytes that recognize thyroid proteins under control. In Hashimoto’s, that tolerance can fail. The initiating events vary and remain incompletely understood.',[
@@ -51,7 +54,7 @@ dio:['Converting T4 to T3','T4 carries four iodine atoms. Removing a specific ou
  ['Activation','D1 and D2 are selenoenzymes that can catalyze outer ring deiodination. D1 contributes to circulating T3, while D2 supplies intracellular T3 in tissues including brain, pituitary and brown fat.'],
  ['Inactivation','D3 removes an inner ring iodine from T4, yielding reverse T3, or from T3 to form T2. Transporters, enzyme activity and receptor expression help determine local action. A blood test cannot directly measure that action.'],
  ['Try it','Switch between the two structures. The model uses a single conversion factor to approximate processes that actually differ by tissue, substrate availability and illness.']
- ],['layer4','nucleus','t3'],[5,6]],
+ ],['layer4','nucleus','t3'],[5,6,18,19]],
 nucleus:['T3 and gene expression','After transport into a target cell, T3 can bind nuclear thyroid hormone receptors, including TRα and TRβ isoforms.',[
  ['DNA recognition','At many positively regulated genes, thyroid hormone receptors form heterodimers with RXR and recognize thyroid hormone response elements in DNA. Unliganded receptors can recruit corepressors and histone deacetylases.'],
  ['Ligand binding','T3 changes receptor conformation. Corepressor release and coactivator recruitment alter chromatin and transcription. Regulation of negatively controlled genes such as TSHβ is more complex.'],

@@ -196,14 +196,14 @@ function chooseLayer(n){
  annotations();paint(performance.now());if(!reduce)$('#overlay').animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:320});
 }
 function annotations(){
- const key=layer+'-'+showT3+'-'+(state.ab>34)+'-'+(state.attack>.02);
+ const key=layer+'-'+showT3+'-'+(antiTpoHigh(state.ab))+'-'+(state.attack>.02);
  if(key===sceneKey)return;sceneKey=key;
  let pink='#ff8da7',violet='#caabff',gold='#ffd299';
  if(layer===2)labels([
  ...(state.attack>.02?[['CD8⁺ T cell','cd8',177,108,236,237,violet]]:[['Epithelium','cell',180,123,340,235]]),
  ['Thyrocyte','cell',817,141,584,223],
  ['Colloid','colloid',874,535,586,465,gold],
- ...(state.ab>34?[['Anti-TPO','ab',174,828,245,714,pink]]:[['Nucleus','nucleus',165,815,343,712,violet]]),
+ ...(antiTpoHigh(state.ab)?[['Anti-TPO','ab',174,828,245,714,pink]]:[['Nucleus','nucleus',165,815,343,712,violet]]),
  ...(state.attack>.02?[['B cell','bcell',779,862,818,746,pink]]:[['Basal surface','nis',768,856,660,772]])
  ]);
  if(layer===0)labels([['Hypothalamus','trh',211,176,508,218],['Pituitary','tsh',788,274,516,245],['Thyroid','thyroid',180,425,480,425,pink],['Heart','sym2',824,544,563,576,pink],['Liver','sym6',170,680,416,669,gold],['Muscle','sym1',782,807,727,735]],bodyArt());
@@ -220,7 +220,7 @@ function glandArt(){
  return grad+'<path d="M378 315L319 129Q408 128 500 181Q592 128 681 129L622 315 500 376Z" stroke="#75a3b6" fill="url(#skin)" stroke-width="3"/>'+rings+'<g id="lobes"><path id="lobe" d="'+lobe+'" fill="url(#tint)" stroke="#fe7c8e" stroke-width="3"/><use href="#lobe" transform="translate(1000 0) scale(-1 1)"/></g><clipPath id="lc"><path d="'+lobe+'"/><path d="'+lobe+'" transform="translate(1000 0) scale(-1 1)"/></clipPath><g opacity=".42" clip-path="url(#lc)">'+dots+'</g><g transform="translate(200 0)"><circle cx="466" cy="454" r="95" fill="#081727" stroke="#fdddb0" stroke-width="2"/><image href="'+imgs[0].src+'" x="341" y="329" width="250" height="250"/></g>'
 }
 function bodyArt(){
- return grad+'<g fill="url(#skin)" stroke="#74aabb" stroke-width="2"><path d="M354 906Q371 808 326 652L290 873 208 856Q206 605 227 536C251 462 394 478 428 413L430 342Q408 296 401 273C349 91 455 97 500 92C632 88 621 227 599 273L570 342 572 413C606 478 749 462 773 536Q794 605 792 856L710 873 674 652Q629 808 646 906Z"/></g><g fill="none" stroke="#6babc4" opacity=".58" stroke-width="4"><path d="M421 315Q499 405 579 315M286 497Q412 513 484 546M714 497Q588 513 516 546M324 547Q310 608 326 652M676 547Q690 608 674 652"/><path stroke-width="22" stroke-dasharray="4 3" d="M500 372V502"/></g><path fill="url(#blue)" d="M422 222Q402 176 443 148Q466 117 495 143Q548 117 570 176Q598 211 558 229L515 235Q493 210 465 228Z"/><path stroke="#bce3f7" fill="none" stroke-width="4" d="M442 193Q471 198 464 169Q480 148 496 174L492 209M535 160Q523 198 558 201M508 218L516 245M516 257V390" stroke-dasharray="7 7"/><g fill="#74f6d8"><circle cx="508" cy="218" r="9"/><circle cx="516" cy="245" r="9"/></g><g fill="url(#tint)" stroke="#ff9f91" stroke-width="2"><path d="M500 421Q480 378 467 395Q450 458 484 447L500 431 516 447Q550 458 533 395Q520 378 500 421Z"/><path d="M519 582Q499 529 539 550Q594 520 580 617Q545 606 519 582Z"/></g><path fill="#bc7147" d="M384 699Q361 611 519 640Q480 688 384 699Z"/><path fill="url(#tint)" d="M719 592Q782 554 752 739L713 808Q688 759 719 592Z" opacity=".82"/><path stroke="#63d3be" fill="none" stroke-width="4" stroke-dasharray="8 8" d="M476 444Q352 546 406 637M526 444Q615 482 565 539M546 445Q715 470 733 613"/><path stroke="#ffba84" stroke-width="3" stroke-dasharray="6 9" fill="none" d="M475 400Q330 256 474 225"/><g fill="#e1fff5" font-size="24"><text x="535" y="338">TSH ↓</text><text x="302" y="308">T4 ↑</text></g>' +flowing('M516 257V390','#74f6d8',.8)+flowing('M475 400Q330 256 474 225')+flowing('M476 444Q352 546 406 637')+flowing('M526 444Q615 482 565 539')+flowing('M546 445Q715 470 733 613')
+ return grad+'<g fill="url(#skin)" stroke="#74aabb" stroke-width="2"><path d="M354 906Q371 808 326 652L290 873 208 856Q206 605 227 536C251 462 394 478 428 413L430 342Q408 296 401 273C349 91 455 97 500 92C632 88 621 227 599 273L570 342 572 413C606 478 749 462 773 536Q794 605 792 856L710 873 674 652Q629 808 646 906Z"/></g><g fill="none" stroke="#6babc4" opacity=".58" stroke-width="4"><path d="M421 315Q499 405 579 315M286 497Q412 513 484 546M714 497Q588 513 516 546M324 547Q310 608 326 652M676 547Q690 608 674 652"/><path stroke-width="22" stroke-dasharray="4 3" d="M500 372V502"/></g><path fill="url(#blue)" d="M422 222Q402 176 443 148Q466 117 495 143Q548 117 570 176Q598 211 558 229L515 235Q493 210 465 228Z"/><path stroke="#bce3f7" fill="none" stroke-width="4" d="M442 193Q471 198 464 169Q480 148 496 174L492 209M535 160Q523 198 558 201M508 218L516 245M516 257V390" stroke-dasharray="7 7"/><g fill="#74f6d8"><circle cx="508" cy="218" r="9"/><circle cx="516" cy="245" r="9"/></g><g fill="url(#tint)" stroke="#ff9f91" stroke-width="2"><path d="M500 421Q480 378 467 395Q450 458 484 447L500 431 516 447Q550 458 533 395Q520 378 500 421Z"/><path d="M519 582Q499 529 539 550Q594 520 580 617Q545 606 519 582Z"/></g><path fill="#bc7147" d="M384 699Q361 611 519 640Q480 688 384 699Z"/><path fill="url(#tint)" d="M719 592Q782 554 752 739L713 808Q688 759 719 592Z" opacity=".82"/><path stroke="#63d3be" fill="none" stroke-width="4" stroke-dasharray="8 8" d="M476 444Q352 546 406 637M526 444Q615 482 565 539M546 445Q715 470 733 613"/><path stroke="#ffba84" stroke-width="3" stroke-dasharray="6 9" fill="none" d="M475 400Q330 256 474 225"/><g fill="#e1fff5" font-size="24"><text x="535" y="338">TSH</text><text x="302" y="308">T4</text></g>' +flowing('M516 257V390','#74f6d8',.8)+flowing('M475 400Q330 256 474 225')+flowing('M476 444Q352 546 406 637')+flowing('M526 444Q615 482 565 539')+flowing('M546 445Q715 470 733 613')
 }
 function cellArt(){
  let a='';
@@ -234,13 +234,19 @@ function molArt(){
  function bond(a,b){bonds+='<path d="M'+a.join(' ')+'L'+b.join(' ')+'" stroke="#8da7bd" stroke-width="9"/>'}
  for(let k=0;k<2;k++){
   let cx=299+k*229, ring=[];
-  for(let i=0;i<6;i++)ring.push(atom(cx+79*Math.cos(i*Math.PI/3),460+79*Math.sin(i*Math.PI/3),'C','#284969',20));
+  // The right ring is numbered from the side chain, the left from the ether.
+  // Position 1 on each ring faces right. Removing 5′ leaves 3, 5 and 3′.
+  const iodinated = k===0 && showT3 ? [2] : [2,4];
+  for(let i=0;i<6;i++){
+   const hasH=i!==0 && i!==3 && !iodinated.includes(i);
+   ring.push(atom(cx+79*Math.cos(i*Math.PI/3),460+79*Math.sin(i*Math.PI/3),hasH?'CH':'C','#284969',hasH?24:16));
+  }
   ring.forEach((v,i)=>bond(v,ring[(i+1)%6]));
   bonds+='<circle cx="'+cx+'" cy="460" r="40" fill="none" stroke="#7594af" stroke-width="5"/>';
-  for(let i of (k?[1,5]:[2,4]))if(!showT3||k||i===5)bond(ring[i],atom(cx+(k?74:-74),460+(i===5?-146:146),'I','#8258b1',30));
+  for(const i of iodinated)bond(ring[i],atom(cx-74,460+(i===4?-146:146),'I','#8258b1',30));
   if(!k)bond(ring[3],atom(143,460,'HO','#ae435b',30))
  }
- let ether=atom(413,460,'O','#ad4657',22);
+ let ether=atom(413,460,'O','#ad4657',16);
  bond([378,460],ether);bond(ether,[449,460]);bond([607,460],[665,503]);bond(atom(665,503,'CH₂','#284969',30),atom(737,460,'CH','#284969',25));bond([737,460],atom(737,367,'NH₂','#1c779d',32));bond([737,460],atom(820,517,'COOH','#ad4657',43));
  for(let [x,y,s,c,r] of atoms)nodes+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#b9d1e5" stroke-width="2"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" font-size="22" fill="white">'+s+'</text>';
  return bonds+nodes+'<text x="500" y="724" text-anchor="middle" font-size="37" font-weight="600" fill="white">'+(showT3?'T3 · Triiodothyronine':'T4 · Thyroxine')+'</text>'
@@ -290,7 +296,7 @@ function paint(now){
   let cells=[[228,234,155,1],[818,744,141,2],[735,158,71,1],[91,548,85,2],[923,364,79,1],[498,891,72,1],[361,103,54,2],[115,354,56,1],[908,665,49,1],[291,826,98,1]];
   for(let [x,y,s,k]of cells){let X=x+Math.sin(t*.52+y)*6,Y=y+Math.cos(t*.56+x)*7;glow(X,Y,s*.77,k===1?'#8a49dd':'#e55488',.55);sprite(k,X,Y,s)}
  }
- if(ab>34)for(let i=0;i<Math.min(31,Math.ceil(ab/12));i++){
+ if(antiTpoHigh(ab))for(let i=0;i<Math.min(31,Math.ceil(ab/12));i++){
    let [x,y,z,u,v]=dust[i];let a=x*6.283+t*.018,r=379+y*100;
    let X=i?500+Math.sin(a)*r:245+4*Math.sin(t),Y=i?500+Math.cos(a)*r*.94:714+3*Math.cos(t);
    c.save();c.translate(X,Y);c.rotate(i?y*9+t*.17:.46);c.scale(i?z*.87+.34:1.55,i?z*.87+.34:1.55);
@@ -316,7 +322,10 @@ const refs=[
  ['Dermatologic manifestations of thyroid disease · Review','https://pmc.ncbi.nlm.nih.gov/articles/PMC10214500/'],
  ['Thyroid autoimmunity and the role of anti-thyroid antibodies','https://pmc.ncbi.nlm.nih.gov/articles/PMC5422478/'],
  ['Neuroendocrine causes of amenorrhea · An update','https://pmc.ncbi.nlm.nih.gov/articles/PMC4333037/'],
- ['Sodium coordination and transport by the sodium–iodide symporter','https://pmc.ncbi.nlm.nih.gov/articles/PMC5027462/']
+ ['Sodium coordination and transport by the sodium–iodide symporter','https://pmc.ncbi.nlm.nih.gov/articles/PMC5027462/'],
+ ['Thyroxine structure · ChEBI','https://www.ebi.ac.uk/chebi/CHEBI%3A30660'],
+ ['Triiodothyronine structure · PubChem','https://pubchem.ncbi.nlm.nih.gov/compound/L-Triiodothyronine'],
+ ['Thyroid function tests · American Thyroid Association','https://www.thyroid.org/thyroid-function-tests/']
 ];
 const articles={
 immune:['Loss of immune tolerance','Normally, immune checkpoints keep lymphocytes that recognize thyroid proteins under control. In Hashimoto’s, that tolerance can fail. The initiating events vary and remain incompletely understood.',[
@@ -351,7 +360,7 @@ dio:['Converting T4 to T3','T4 carries four iodine atoms. Removing a specific ou
  ['Activation','D1 and D2 are selenoenzymes that can catalyze outer ring deiodination. D1 contributes to circulating T3, while D2 supplies intracellular T3 in tissues including brain, pituitary and brown fat.'],
  ['Inactivation','D3 removes an inner ring iodine from T4, yielding reverse T3, or from T3 to form T2. Transporters, enzyme activity and receptor expression help determine local action. A blood test cannot directly measure that action.'],
  ['Try it','Switch between the two structures. The model uses a single conversion factor to approximate processes that actually differ by tissue, substrate availability and illness.']
- ],['layer4','nucleus','t3'],[5,6]],
+ ],['layer4','nucleus','t3'],[5,6,18,19]],
 nucleus:['T3 and gene expression','After transport into a target cell, T3 can bind nuclear thyroid hormone receptors, including TRα and TRβ isoforms.',[
  ['DNA recognition','At many positively regulated genes, thyroid hormone receptors form heterodimers with RXR and recognize thyroid hormone response elements in DNA. Unliganded receptors can recruit corepressors and histone deacetylases.'],
  ['Ligand binding','T3 changes receptor conformation. Corepressor release and coactivator recruitment alter chromatin and transcription. Regulation of negatively controlled genes such as TSHβ is more complex.'],
@@ -421,17 +430,27 @@ const knobs=[['reserve','Functional tissue',1,100,1,100,'%'],['attack','Immune i
 const presets={typical:'Progression + treatment',untreated:'Without treatment',stable:'Preserved function',leak:'Transient hormone leak',healthy:'Healthy baseline'};
 let guided=simulate(),changes=[],scenario='typical',baseline=guided,custom=guided,sandbox=false,chapter=0,guideDay=410,sandDay=null,day=410,data=guided,state=guided[day],playing=false,speed=1,last=0,frac=0,guideLayer=2,sandLayer=null;
 const panel=$('#panel'),inside=$('#inside');
-function stage(s){
- if(s.tsh>4&&s.t4<.9)return 'Overt hypothyroidism';
- if(s.tsh>4&&s.t4<=1.7)return 'Subclinical hypothyroidism';
- if(s.tsh<.4&&s.t4>1.7)return 'Thyrotoxicosis';
- if(s.tsh<.4)return 'Suppressed TSH';
- if(s.t4<.9||s.t4>1.7)return 'Discordant TSH and T4';
- if(s.lt>0)return 'TSH & T4 in range on T4';
- return s.ab>=34?'Euthyroid autoimmunity':'Normal thyroid function'
-}
 function fmt(v,k){return k==='ab'?Math.round(v):v.toFixed(2)}
-function flag(val,l){return val<l[3]?'Low':(l[0]==='ab'?val>=l[4]:val>l[4])?'High':'Normal'}
+// Lab flags, summaries and narratives must refer to the same reported precision.
+// The underlying concentrations used for the next time step stay unrounded.
+function flag(val,l){
+ const [key,,,min,max]=l,reported=Number(fmt(val,key));
+ return reported<min?'Low':(key==='ab'?reported>=max:reported>max)?'High':'Normal'
+}
+function antiTpoHigh(v){return flag(v,labs[3])==='High'}
+function labFlags(s){return labs.map(l=>flag(s[l[0]],l))}
+function stage(s){
+ const [tsh,t4,t3,ab]=labFlags(s);
+ if(tsh==='High'&&t4==='Low'&&t3!=='High')return 'Overt hypothyroidism';
+ if(tsh==='High'&&t4==='Normal'&&t3==='Normal')return 'Subclinical hypothyroidism';
+ if(tsh==='Low'&&((t4==='High'&&t3!=='Low')||(t4==='Normal'&&t3==='High')))return 'Thyrotoxicosis pattern';
+ if(tsh==='Normal'&&t4==='Normal'&&t3==='Normal'){
+  if(s.lt>0)return 'TSH & T4 in range on T4';
+  return ab==='High'?'Euthyroid autoimmunity':'Normal thyroid function'
+ }
+ // Report discordant values directly. An isolated abnormality is not a diagnosis.
+ return [tsh,t4,t3].map((x,i)=>x==='Normal'?'':['TSH','FT4','FT3'][i]+' '+x.toLowerCase()).filter(Boolean).join(' · ')
+}
 function bar(el){el.style.setProperty('--pc',100*(el.value-el.min)/(el.max-el.min)+'%')}
 function chapterView(){
  let [title,p,action,to]=chapters[chapter];
@@ -448,7 +467,7 @@ function controls(){
 function updateKnobs(){
  for(let [k,n,min,max,step,scale,unit] of knobs){
   let el=$('#k'+k),val=state[k]*scale;el.value=val;bar(el);
-  $('#v'+k).textContent=(step===1?Math.round(val):val.toFixed(1))+unit;
+  $('#v'+k).textContent=(k==='reserve'&&val>0&&val<1?'<1':step===1?Math.round(val):val.toFixed(1))+unit;
   el.disabled=day===end
  }
  $('#step').disabled=day===end;
@@ -471,7 +490,11 @@ function setDay(d){
  day=clamp(Math.round(d),0,end);state=data[day];$('#time').value=day;bar($('#time'));$('#stage').textContent=stage(state);
  $('#clock').textContent='Year '+Math.floor(day/365)+' · Day '+day%365;
  if(sandbox)updateKnobs();
- else $('#backscene').innerHTML=day===chapters[chapter][4]?'':'<button data-do="ch'+chapter+'">'+ic('reset')+' Restore chapter snapshot</button>';
+ else {
+  const snapshot=chapters[chapter][4],onSnapshot=day===snapshot;
+  $('#left .intro').textContent=(onSnapshot?'':'At day '+snapshot+' · ')+chapters[chapter][1];
+  $('#backscene').innerHTML=onSnapshot?'':'<button data-do="ch'+chapter+'">'+ic('reset')+' Restore chapter snapshot</button>';
+ }
  updateLabs();annotations();if(reduce)paint(0)
 }
 function initLabs(){
@@ -539,7 +562,15 @@ function article(key){
 }
 function readout(s){return '<div class="snapshot"><div class="line"><strong>'+stage(s)+'</strong><span>Day '+s.d+'</span></div><div class="vals">'+labs.map(([k,n,u,a,b,c])=>'<button data-do="'+k+'"><span style="color:'+c+'">'+n+'</span><b>'+fmt(s[k],k)+'</b>'+u+'</button>').join('')+'</div></div>'}
 function tissueText(s){
- return (s.t4<.9&&s.tsh>4?'Low free T4 with high TSH supports primary hormone deficiency in this snapshot.':s.tsh>4&&s.t4<=1.7?'TSH is high with free T4 in range. Symptoms may be absent and attribution is uncertain.':s.tsh>=.4&&s.tsh<=4&&s.t4>=.9&&s.t4<=1.7?'TSH and free T4 are within the example intervals. These results alone do not explain a symptom.':'This is not the typical overt primary hypothyroid pattern. Check the curves for a recent change in hormone supply.')+' '+(s.ab>=34?'A positive anti-TPO adds information about autoimmunity, not symptom intensity.':'')
+ const [tsh,t4,t3,ab]=labFlags(s);
+ const label=stage(s);
+ let message;
+ if(label==='Overt hypothyroidism')message='Low free T4 with high TSH supports primary hormone deficiency in this snapshot.';
+ else if(label==='Subclinical hypothyroidism')message='TSH is high with free T4 in range. Symptoms may be absent and attribution is uncertain.';
+ else if(label==='Thyrotoxicosis pattern')message='Low TSH with elevated free T4 or free T3 suggests excess hormone availability. These labs alone do not identify the cause.';
+ else if(tsh==='Normal'&&t4==='Normal'&&t3==='Normal')message='TSH, free T4 and free T3 are within the example intervals. These results alone do not explain a symptom.';
+ else message='This snapshot does not show the classic overt primary hypothyroid pattern. Check the individual results and recent changes before interpreting it.';
+ return message+(ab==='High'?' A positive anti-TPO adds information about autoimmunity, not symptom intensity.':'')
 }
 function symPage(n){
  if(n==='')return ['Clinical connections','From labs to symptoms',readout(state)+'<p>'+tissueText(state)+'</p>'+related(['case0','labs'])+'<div class="grid">'+symptoms.map(([s,o],i)=>'<button data-do="sym'+i+'"><span><small>'+o+'</small>'+s+'</span>'+ic('right')+'</button>').join('')+'</div><p class="fine">Choose a finding to trace one possible pathway. These examples cannot diagnose a symptom or estimate a personal risk.</p>'];
@@ -560,7 +591,7 @@ function sourcesPage(){
  '<h3>Central feedback</h3><code>h = ln(H / 1.6)<br>u = clamp(G [1 − 0.82 X − 0.18 Y], −5, 4.2)<br>h′ = h + (1 − exp(−1/6)) (u − h)</code><p>G starts at 6. The logarithmic response is a simplified approximation over a limited range. Clamping avoids extreme extrapolation. The six-day time constant combines adaptation processes and is not the plasma half-life of TSH. TRH and pituitary conversion are implicit.</p>'+
  '<h3>Delayed tissue response</h3><code>S′ = S + (1 − exp(−1/18)) (0.32 X + 0.68 Y − S)</code><p>S starts at 1. The 18-day lag and weights are illustrative. No individual tissue concentration or symptom severity can be inferred. R, X and Y start at 1, and H starts at 1.6.</p></details>'+
  '<details><summary>Scenarios, controls and limitations</summary><p>In the progression case, injury rises linearly from day 180 to day 430 and remains at 100%. A separate anti-TPO curve rises from 12 toward roughly 312 IU/mL with a small sinusoidal variation. It never drives R. At day 1,600 a constant T4 input equal to 78% of healthy output begins. The untreated scenario omits this step.</p><p>Preserved function uses 11% of the injury curve. The leak case uses 57% and releases a pulse of stored hormone starting on day 396 with a 17-day exponential decay. It has no explicit storage pool. Healthy baseline disables injury and holds antibodies at 12. None of these dates describes a typical patient timeline.</p><p>A slider overrides its input from that day onward until the next edit to that variable. Reserve edits reset R once, then injury resumes. This can create deliberately artificial combinations. The sandbox Reset button removes all edits to the selected scenario.</p><p>Individual set points, pregnancy, age, acute illness, circadian variation, assay interference and other causes of abnormal labs are excluded. Both symptoms and antibody trajectories vary. Illustrations are stylized, use arbitrary colors and are not to scale.</p></details>'+
- '<details><summary>Reading the blood tests</summary><p>Adult reference intervals are illustrative. Use the reporting laboratory’s own assay-specific intervals in real practice. The timeline label describes the instantaneous TSH and free T4 pattern. Transient changes are not a clinical diagnosis. Sparklines show history up to the current day on separate vertical scales.</p>'+labs.map(([k,n,u,a,b,c,range])=>'<h3>'+n+' · '+range+' '+u+'</h3><p>'+labText[k][1]+'</p>').join('')+'</details>'+related(['labs','sand'])+citations(refs.map((_,i)=>i))]
+ '<details><summary>Reading the blood tests</summary><p>Adult reference intervals are illustrative. Use the reporting laboratory’s own assay-specific intervals in real practice. Flags and timeline labels use the displayed lab values, including free T3 when interpreting mixed results. The model calculates the next day using full precision. Transient changes are not a clinical diagnosis. Sparklines show history up to the current day on separate vertical scales.</p>'+labs.map(([k,n,u,a,b,c,range])=>'<h3>'+n+' · '+range+' '+u+'</h3><p>'+labText[k][1]+'</p>').join('')+'</details>'+related(['labs','sand'])+citations(refs.map((_,i)=>i))]
 }
 function graph(s,k){
  let [key,n,u,a,b,color]=labs.find(l=>l[0]===k);
@@ -584,7 +615,7 @@ function labPage(k){
  graphKey=k==='labs'?graphKey:k;let [n,p,more]=labText[graphKey];
  return ['Blood tests','Lab trends','<div class="tabs">'+labs.map(([id,n])=>'<button class="mini '+(graphKey===id?'active':'')+'" data-do="'+id+'">'+n+'</button>').join('')+'</div><div id="metric">'+metric(state)+'</div><input type="range" id="chartDay" aria-label="Inspect simulation day" min="0" max="1825" value="'+day+'"><div id="context">'+chartContext()+'</div><h3>'+n+'</h3><p>'+p+'</p><p class="fine">These example ranges vary by laboratory. Dragging the graph slider moves the simulation timeline.</p>'+related([more,'case0','sym','sources'])]
 }
-function chartContext(){return '<div class="note">'+stage(state)+' · '+Math.round(state.reserve*100)+'% functional tissue</div>'+signal(state)}
+function chartContext(){return '<div class="note">'+stage(state)+' · '+(state.reserve<.01?'&lt;1':Math.round(state.reserve*100))+'% functional tissue</div>'+signal(state)}
 function display(a){
  if(a.startsWith('case'))return casePage(a);
  if(a==='sym'||/^sym\d+$/.test(a))return symPage(a.slice(3));

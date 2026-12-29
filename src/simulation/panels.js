@@ -9,7 +9,15 @@ function article(key){
 }
 function readout(s){return '<div class="snapshot"><div class="line"><strong>'+stage(s)+'</strong><span>Day '+s.d+'</span></div><div class="vals">'+labs.map(([k,n,u,a,b,c])=>'<button data-do="'+k+'"><span style="color:'+c+'">'+n+'</span><b>'+fmt(s[k],k)+'</b>'+u+'</button>').join('')+'</div></div>'}
 function tissueText(s){
- return (s.t4<.9&&s.tsh>4?'Low free T4 with high TSH supports primary hormone deficiency in this snapshot.':s.tsh>4&&s.t4<=1.7?'TSH is high with free T4 in range. Symptoms may be absent and attribution is uncertain.':s.tsh>=.4&&s.tsh<=4&&s.t4>=.9&&s.t4<=1.7?'TSH and free T4 are within the example intervals. These results alone do not explain a symptom.':'This is not the typical overt primary hypothyroid pattern. Check the curves for a recent change in hormone supply.')+' '+(s.ab>=34?'A positive anti-TPO adds information about autoimmunity, not symptom intensity.':'')
+ const [tsh,t4,t3,ab]=labFlags(s);
+ const label=stage(s);
+ let message;
+ if(label==='Overt hypothyroidism')message='Low free T4 with high TSH supports primary hormone deficiency in this snapshot.';
+ else if(label==='Subclinical hypothyroidism')message='TSH is high with free T4 in range. Symptoms may be absent and attribution is uncertain.';
+ else if(label==='Thyrotoxicosis pattern')message='Low TSH with elevated free T4 or free T3 suggests excess hormone availability. These labs alone do not identify the cause.';
+ else if(tsh==='Normal'&&t4==='Normal'&&t3==='Normal')message='TSH, free T4 and free T3 are within the example intervals. These results alone do not explain a symptom.';
+ else message='This snapshot does not show the classic overt primary hypothyroid pattern. Check the individual results and recent changes before interpreting it.';
+ return message+(ab==='High'?' A positive anti-TPO adds information about autoimmunity, not symptom intensity.':'')
 }
 function symPage(n){
  if(n==='')return ['Clinical connections','From labs to symptoms',readout(state)+'<p>'+tissueText(state)+'</p>'+related(['case0','labs'])+'<div class="grid">'+symptoms.map(([s,o],i)=>'<button data-do="sym'+i+'"><span><small>'+o+'</small>'+s+'</span>'+ic('right')+'</button>').join('')+'</div><p class="fine">Choose a finding to trace one possible pathway. These examples cannot diagnose a symptom or estimate a personal risk.</p>'];
@@ -30,7 +38,7 @@ function sourcesPage(){
  '<h3>Central feedback</h3><code>h = ln(H / 1.6)<br>u = clamp(G [1 − 0.82 X − 0.18 Y], −5, 4.2)<br>h′ = h + (1 − exp(−1/6)) (u − h)</code><p>G starts at 6. The logarithmic response is a simplified approximation over a limited range. Clamping avoids extreme extrapolation. The six-day time constant combines adaptation processes and is not the plasma half-life of TSH. TRH and pituitary conversion are implicit.</p>'+
  '<h3>Delayed tissue response</h3><code>S′ = S + (1 − exp(−1/18)) (0.32 X + 0.68 Y − S)</code><p>S starts at 1. The 18-day lag and weights are illustrative. No individual tissue concentration or symptom severity can be inferred. R, X and Y start at 1, and H starts at 1.6.</p></details>'+
  '<details><summary>Scenarios, controls and limitations</summary><p>In the progression case, injury rises linearly from day 180 to day 430 and remains at 100%. A separate anti-TPO curve rises from 12 toward roughly 312 IU/mL with a small sinusoidal variation. It never drives R. At day 1,600 a constant T4 input equal to 78% of healthy output begins. The untreated scenario omits this step.</p><p>Preserved function uses 11% of the injury curve. The leak case uses 57% and releases a pulse of stored hormone starting on day 396 with a 17-day exponential decay. It has no explicit storage pool. Healthy baseline disables injury and holds antibodies at 12. None of these dates describes a typical patient timeline.</p><p>A slider overrides its input from that day onward until the next edit to that variable. Reserve edits reset R once, then injury resumes. This can create deliberately artificial combinations. The sandbox Reset button removes all edits to the selected scenario.</p><p>Individual set points, pregnancy, age, acute illness, circadian variation, assay interference and other causes of abnormal labs are excluded. Both symptoms and antibody trajectories vary. Illustrations are stylized, use arbitrary colors and are not to scale.</p></details>'+
- '<details><summary>Reading the blood tests</summary><p>Adult reference intervals are illustrative. Use the reporting laboratory’s own assay-specific intervals in real practice. The timeline label describes the instantaneous TSH and free T4 pattern. Transient changes are not a clinical diagnosis. Sparklines show history up to the current day on separate vertical scales.</p>'+labs.map(([k,n,u,a,b,c,range])=>'<h3>'+n+' · '+range+' '+u+'</h3><p>'+labText[k][1]+'</p>').join('')+'</details>'+related(['labs','sand'])+citations(refs.map((_,i)=>i))]
+ '<details><summary>Reading the blood tests</summary><p>Adult reference intervals are illustrative. Use the reporting laboratory’s own assay-specific intervals in real practice. Flags and timeline labels use the displayed lab values, including free T3 when interpreting mixed results. The model calculates the next day using full precision. Transient changes are not a clinical diagnosis. Sparklines show history up to the current day on separate vertical scales.</p>'+labs.map(([k,n,u,a,b,c,range])=>'<h3>'+n+' · '+range+' '+u+'</h3><p>'+labText[k][1]+'</p>').join('')+'</details>'+related(['labs','sand'])+citations(refs.map((_,i)=>i))]
 }
 function graph(s,k){
  let [key,n,u,a,b,color]=labs.find(l=>l[0]===k);
@@ -54,7 +62,7 @@ function labPage(k){
  graphKey=k==='labs'?graphKey:k;let [n,p,more]=labText[graphKey];
  return ['Blood tests','Lab trends','<div class="tabs">'+labs.map(([id,n])=>'<button class="mini '+(graphKey===id?'active':'')+'" data-do="'+id+'">'+n+'</button>').join('')+'</div><div id="metric">'+metric(state)+'</div><input type="range" id="chartDay" aria-label="Inspect simulation day" min="0" max="1825" value="'+day+'"><div id="context">'+chartContext()+'</div><h3>'+n+'</h3><p>'+p+'</p><p class="fine">These example ranges vary by laboratory. Dragging the graph slider moves the simulation timeline.</p>'+related([more,'case0','sym','sources'])]
 }
-function chartContext(){return '<div class="note">'+stage(state)+' · '+Math.round(state.reserve*100)+'% functional tissue</div>'+signal(state)}
+function chartContext(){return '<div class="note">'+stage(state)+' · '+(state.reserve<.01?'&lt;1':Math.round(state.reserve*100))+'% functional tissue</div>'+signal(state)}
 function display(a){
  if(a.startsWith('case'))return casePage(a);
  if(a==='sym'||/^sym\d+$/.test(a))return symPage(a.slice(3));

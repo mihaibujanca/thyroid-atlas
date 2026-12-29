@@ -16,17 +16,27 @@ const knobs=[['reserve','Functional tissue',1,100,1,100,'%'],['attack','Immune i
 const presets={typical:'Progression + treatment',untreated:'Without treatment',stable:'Preserved function',leak:'Transient hormone leak',healthy:'Healthy baseline'};
 let guided=simulate(),changes=[],scenario='typical',baseline=guided,custom=guided,sandbox=false,chapter=0,guideDay=410,sandDay=null,day=410,data=guided,state=guided[day],playing=false,speed=1,last=0,frac=0,guideLayer=2,sandLayer=null;
 const panel=$('#panel'),inside=$('#inside');
-function stage(s){
- if(s.tsh>4&&s.t4<.9)return 'Overt hypothyroidism';
- if(s.tsh>4&&s.t4<=1.7)return 'Subclinical hypothyroidism';
- if(s.tsh<.4&&s.t4>1.7)return 'Thyrotoxicosis';
- if(s.tsh<.4)return 'Suppressed TSH';
- if(s.t4<.9||s.t4>1.7)return 'Discordant TSH and T4';
- if(s.lt>0)return 'TSH & T4 in range on T4';
- return s.ab>=34?'Euthyroid autoimmunity':'Normal thyroid function'
-}
 function fmt(v,k){return k==='ab'?Math.round(v):v.toFixed(2)}
-function flag(val,l){return val<l[3]?'Low':(l[0]==='ab'?val>=l[4]:val>l[4])?'High':'Normal'}
+// Lab flags, summaries and narratives must refer to the same reported precision.
+// The underlying concentrations used for the next time step stay unrounded.
+function flag(val,l){
+ const [key,,,min,max]=l,reported=Number(fmt(val,key));
+ return reported<min?'Low':(key==='ab'?reported>=max:reported>max)?'High':'Normal'
+}
+function antiTpoHigh(v){return flag(v,labs[3])==='High'}
+function labFlags(s){return labs.map(l=>flag(s[l[0]],l))}
+function stage(s){
+ const [tsh,t4,t3,ab]=labFlags(s);
+ if(tsh==='High'&&t4==='Low'&&t3!=='High')return 'Overt hypothyroidism';
+ if(tsh==='High'&&t4==='Normal'&&t3==='Normal')return 'Subclinical hypothyroidism';
+ if(tsh==='Low'&&((t4==='High'&&t3!=='Low')||(t4==='Normal'&&t3==='High')))return 'Thyrotoxicosis pattern';
+ if(tsh==='Normal'&&t4==='Normal'&&t3==='Normal'){
+  if(s.lt>0)return 'TSH & T4 in range on T4';
+  return ab==='High'?'Euthyroid autoimmunity':'Normal thyroid function'
+ }
+ // Report discordant values directly. An isolated abnormality is not a diagnosis.
+ return [tsh,t4,t3].map((x,i)=>x==='Normal'?'':['TSH','FT4','FT3'][i]+' '+x.toLowerCase()).filter(Boolean).join(' · ')
+}
 function bar(el){el.style.setProperty('--pc',100*(el.value-el.min)/(el.max-el.min)+'%')}
 function chapterView(){
  let [title,p,action,to]=chapters[chapter];
@@ -43,7 +53,7 @@ function controls(){
 function updateKnobs(){
  for(let [k,n,min,max,step,scale,unit] of knobs){
   let el=$('#k'+k),val=state[k]*scale;el.value=val;bar(el);
-  $('#v'+k).textContent=(step===1?Math.round(val):val.toFixed(1))+unit;
+  $('#v'+k).textContent=(k==='reserve'&&val>0&&val<1?'<1':step===1?Math.round(val):val.toFixed(1))+unit;
   el.disabled=day===end
  }
  $('#step').disabled=day===end;
@@ -66,7 +76,11 @@ function setDay(d){
  day=clamp(Math.round(d),0,end);state=data[day];$('#time').value=day;bar($('#time'));$('#stage').textContent=stage(state);
  $('#clock').textContent='Year '+Math.floor(day/365)+' · Day '+day%365;
  if(sandbox)updateKnobs();
- else $('#backscene').innerHTML=day===chapters[chapter][4]?'':'<button data-do="ch'+chapter+'">'+ic('reset')+' Restore chapter snapshot</button>';
+ else {
+  const snapshot=chapters[chapter][4],onSnapshot=day===snapshot;
+  $('#left .intro').textContent=(onSnapshot?'':'At day '+snapshot+' · ')+chapters[chapter][1];
+  $('#backscene').innerHTML=onSnapshot?'':'<button data-do="ch'+chapter+'">'+ic('reset')+' Restore chapter snapshot</button>';
+ }
  updateLabs();annotations();if(reduce)paint(0)
 }
 function initLabs(){

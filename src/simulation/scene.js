@@ -26,14 +26,14 @@ function chooseLayer(n){
  annotations();paint(performance.now());if(!reduce)$('#overlay').animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:320});
 }
 function annotations(){
- const key=layer+'-'+showT3+'-'+(state.ab>34)+'-'+(state.attack>.02);
+ const key=layer+'-'+showT3+'-'+(antiTpoHigh(state.ab))+'-'+(state.attack>.02);
  if(key===sceneKey)return;sceneKey=key;
  let pink='#ff8da7',violet='#caabff',gold='#ffd299';
  if(layer===2)labels([
  ...(state.attack>.02?[['CD8⁺ T cell','cd8',177,108,236,237,violet]]:[['Epithelium','cell',180,123,340,235]]),
  ['Thyrocyte','cell',817,141,584,223],
  ['Colloid','colloid',874,535,586,465,gold],
- ...(state.ab>34?[['Anti-TPO','ab',174,828,245,714,pink]]:[['Nucleus','nucleus',165,815,343,712,violet]]),
+ ...(antiTpoHigh(state.ab)?[['Anti-TPO','ab',174,828,245,714,pink]]:[['Nucleus','nucleus',165,815,343,712,violet]]),
  ...(state.attack>.02?[['B cell','bcell',779,862,818,746,pink]]:[['Basal surface','nis',768,856,660,772]])
  ]);
  if(layer===0)labels([['Hypothalamus','trh',211,176,508,218],['Pituitary','tsh',788,274,516,245],['Thyroid','thyroid',180,425,480,425,pink],['Heart','sym2',824,544,563,576,pink],['Liver','sym6',170,680,416,669,gold],['Muscle','sym1',782,807,727,735]],bodyArt());
@@ -50,7 +50,7 @@ function glandArt(){
  return grad+'<path d="M378 315L319 129Q408 128 500 181Q592 128 681 129L622 315 500 376Z" stroke="#75a3b6" fill="url(#skin)" stroke-width="3"/>'+rings+'<g id="lobes"><path id="lobe" d="'+lobe+'" fill="url(#tint)" stroke="#fe7c8e" stroke-width="3"/><use href="#lobe" transform="translate(1000 0) scale(-1 1)"/></g><clipPath id="lc"><path d="'+lobe+'"/><path d="'+lobe+'" transform="translate(1000 0) scale(-1 1)"/></clipPath><g opacity=".42" clip-path="url(#lc)">'+dots+'</g><g transform="translate(200 0)"><circle cx="466" cy="454" r="95" fill="#081727" stroke="#fdddb0" stroke-width="2"/><image href="'+imgs[0].src+'" x="341" y="329" width="250" height="250"/></g>'
 }
 function bodyArt(){
- return grad+'<g fill="url(#skin)" stroke="#74aabb" stroke-width="2"><path d="M354 906Q371 808 326 652L290 873 208 856Q206 605 227 536C251 462 394 478 428 413L430 342Q408 296 401 273C349 91 455 97 500 92C632 88 621 227 599 273L570 342 572 413C606 478 749 462 773 536Q794 605 792 856L710 873 674 652Q629 808 646 906Z"/></g><g fill="none" stroke="#6babc4" opacity=".58" stroke-width="4"><path d="M421 315Q499 405 579 315M286 497Q412 513 484 546M714 497Q588 513 516 546M324 547Q310 608 326 652M676 547Q690 608 674 652"/><path stroke-width="22" stroke-dasharray="4 3" d="M500 372V502"/></g><path fill="url(#blue)" d="M422 222Q402 176 443 148Q466 117 495 143Q548 117 570 176Q598 211 558 229L515 235Q493 210 465 228Z"/><path stroke="#bce3f7" fill="none" stroke-width="4" d="M442 193Q471 198 464 169Q480 148 496 174L492 209M535 160Q523 198 558 201M508 218L516 245M516 257V390" stroke-dasharray="7 7"/><g fill="#74f6d8"><circle cx="508" cy="218" r="9"/><circle cx="516" cy="245" r="9"/></g><g fill="url(#tint)" stroke="#ff9f91" stroke-width="2"><path d="M500 421Q480 378 467 395Q450 458 484 447L500 431 516 447Q550 458 533 395Q520 378 500 421Z"/><path d="M519 582Q499 529 539 550Q594 520 580 617Q545 606 519 582Z"/></g><path fill="#bc7147" d="M384 699Q361 611 519 640Q480 688 384 699Z"/><path fill="url(#tint)" d="M719 592Q782 554 752 739L713 808Q688 759 719 592Z" opacity=".82"/><path stroke="#63d3be" fill="none" stroke-width="4" stroke-dasharray="8 8" d="M476 444Q352 546 406 637M526 444Q615 482 565 539M546 445Q715 470 733 613"/><path stroke="#ffba84" stroke-width="3" stroke-dasharray="6 9" fill="none" d="M475 400Q330 256 474 225"/><g fill="#e1fff5" font-size="24"><text x="535" y="338">TSH ↓</text><text x="302" y="308">T4 ↑</text></g>' +flowing('M516 257V390','#74f6d8',.8)+flowing('M475 400Q330 256 474 225')+flowing('M476 444Q352 546 406 637')+flowing('M526 444Q615 482 565 539')+flowing('M546 445Q715 470 733 613')
+ return grad+'<g fill="url(#skin)" stroke="#74aabb" stroke-width="2"><path d="M354 906Q371 808 326 652L290 873 208 856Q206 605 227 536C251 462 394 478 428 413L430 342Q408 296 401 273C349 91 455 97 500 92C632 88 621 227 599 273L570 342 572 413C606 478 749 462 773 536Q794 605 792 856L710 873 674 652Q629 808 646 906Z"/></g><g fill="none" stroke="#6babc4" opacity=".58" stroke-width="4"><path d="M421 315Q499 405 579 315M286 497Q412 513 484 546M714 497Q588 513 516 546M324 547Q310 608 326 652M676 547Q690 608 674 652"/><path stroke-width="22" stroke-dasharray="4 3" d="M500 372V502"/></g><path fill="url(#blue)" d="M422 222Q402 176 443 148Q466 117 495 143Q548 117 570 176Q598 211 558 229L515 235Q493 210 465 228Z"/><path stroke="#bce3f7" fill="none" stroke-width="4" d="M442 193Q471 198 464 169Q480 148 496 174L492 209M535 160Q523 198 558 201M508 218L516 245M516 257V390" stroke-dasharray="7 7"/><g fill="#74f6d8"><circle cx="508" cy="218" r="9"/><circle cx="516" cy="245" r="9"/></g><g fill="url(#tint)" stroke="#ff9f91" stroke-width="2"><path d="M500 421Q480 378 467 395Q450 458 484 447L500 431 516 447Q550 458 533 395Q520 378 500 421Z"/><path d="M519 582Q499 529 539 550Q594 520 580 617Q545 606 519 582Z"/></g><path fill="#bc7147" d="M384 699Q361 611 519 640Q480 688 384 699Z"/><path fill="url(#tint)" d="M719 592Q782 554 752 739L713 808Q688 759 719 592Z" opacity=".82"/><path stroke="#63d3be" fill="none" stroke-width="4" stroke-dasharray="8 8" d="M476 444Q352 546 406 637M526 444Q615 482 565 539M546 445Q715 470 733 613"/><path stroke="#ffba84" stroke-width="3" stroke-dasharray="6 9" fill="none" d="M475 400Q330 256 474 225"/><g fill="#e1fff5" font-size="24"><text x="535" y="338">TSH</text><text x="302" y="308">T4</text></g>' +flowing('M516 257V390','#74f6d8',.8)+flowing('M475 400Q330 256 474 225')+flowing('M476 444Q352 546 406 637')+flowing('M526 444Q615 482 565 539')+flowing('M546 445Q715 470 733 613')
 }
 function cellArt(){
  let a='';
@@ -64,13 +64,19 @@ function molArt(){
  function bond(a,b){bonds+='<path d="M'+a.join(' ')+'L'+b.join(' ')+'" stroke="#8da7bd" stroke-width="9"/>'}
  for(let k=0;k<2;k++){
   let cx=299+k*229, ring=[];
-  for(let i=0;i<6;i++)ring.push(atom(cx+79*Math.cos(i*Math.PI/3),460+79*Math.sin(i*Math.PI/3),'C','#284969',20));
+  // The right ring is numbered from the side chain, the left from the ether.
+  // Position 1 on each ring faces right. Removing 5′ leaves 3, 5 and 3′.
+  const iodinated = k===0 && showT3 ? [2] : [2,4];
+  for(let i=0;i<6;i++){
+   const hasH=i!==0 && i!==3 && !iodinated.includes(i);
+   ring.push(atom(cx+79*Math.cos(i*Math.PI/3),460+79*Math.sin(i*Math.PI/3),hasH?'CH':'C','#284969',hasH?24:16));
+  }
   ring.forEach((v,i)=>bond(v,ring[(i+1)%6]));
   bonds+='<circle cx="'+cx+'" cy="460" r="40" fill="none" stroke="#7594af" stroke-width="5"/>';
-  for(let i of (k?[1,5]:[2,4]))if(!showT3||k||i===5)bond(ring[i],atom(cx+(k?74:-74),460+(i===5?-146:146),'I','#8258b1',30));
+  for(const i of iodinated)bond(ring[i],atom(cx-74,460+(i===4?-146:146),'I','#8258b1',30));
   if(!k)bond(ring[3],atom(143,460,'HO','#ae435b',30))
  }
- let ether=atom(413,460,'O','#ad4657',22);
+ let ether=atom(413,460,'O','#ad4657',16);
  bond([378,460],ether);bond(ether,[449,460]);bond([607,460],[665,503]);bond(atom(665,503,'CH₂','#284969',30),atom(737,460,'CH','#284969',25));bond([737,460],atom(737,367,'NH₂','#1c779d',32));bond([737,460],atom(820,517,'COOH','#ad4657',43));
  for(let [x,y,s,c,r] of atoms)nodes+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#b9d1e5" stroke-width="2"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" font-size="22" fill="white">'+s+'</text>';
  return bonds+nodes+'<text x="500" y="724" text-anchor="middle" font-size="37" font-weight="600" fill="white">'+(showT3?'T3 · Triiodothyronine':'T4 · Thyroxine')+'</text>'
@@ -120,7 +126,7 @@ function paint(now){
   let cells=[[228,234,155,1],[818,744,141,2],[735,158,71,1],[91,548,85,2],[923,364,79,1],[498,891,72,1],[361,103,54,2],[115,354,56,1],[908,665,49,1],[291,826,98,1]];
   for(let [x,y,s,k]of cells){let X=x+Math.sin(t*.52+y)*6,Y=y+Math.cos(t*.56+x)*7;glow(X,Y,s*.77,k===1?'#8a49dd':'#e55488',.55);sprite(k,X,Y,s)}
  }
- if(ab>34)for(let i=0;i<Math.min(31,Math.ceil(ab/12));i++){
+ if(antiTpoHigh(ab))for(let i=0;i<Math.min(31,Math.ceil(ab/12));i++){
    let [x,y,z,u,v]=dust[i];let a=x*6.283+t*.018,r=379+y*100;
    let X=i?500+Math.sin(a)*r:245+4*Math.sin(t),Y=i?500+Math.cos(a)*r*.94:714+3*Math.cos(t);
    c.save();c.translate(X,Y);c.rotate(i?y*9+t*.17:.46);c.scale(i?z*.87+.34:1.55,i?z*.87+.34:1.55);

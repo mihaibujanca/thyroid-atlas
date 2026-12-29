@@ -32,10 +32,144 @@ const { chromium } = require("playwright"),
       await close();
     }
     await click("layer4");
+    // Follow bonds to the actual carbon vertices. Counting iodine labels alone
+    // would miss a duplicate position or attachment to the wrong ring carbon.
+    const checkIodines = async (count) => {
+      const result = await p.evaluate(() => {
+        const labels = [...document.querySelectorAll("#overlay text")];
+        const positions = labels
+          .filter((e) => e.textContent === "I")
+          .map((e) => {
+            const c = e.previousElementSibling;
+            const x = +c.getAttribute("cx"),
+              y = +c.getAttribute("cy");
+            const line = [...document.querySelectorAll("#overlay path")].find(
+              (path) => path.getAttribute("d").endsWith("L" + x + " " + y),
+            );
+            const [sx, sy] = line
+              .getAttribute("d")
+              .slice(1)
+              .split("L")[0]
+              .split(" ")
+              .map(Number);
+            // Both rings are numbered from their right-most carbon in this drawing.
+            const outer = sx < 413,
+              center = outer ? 299 : 528;
+            const angle = Math.atan2(sy - 460, sx - center);
+            const position = ((Math.round((angle * 3) / Math.PI) + 6) % 6) + 1;
+            return { x, y, position: String(position) + (outer ? "′" : "") };
+          });
+        return {
+          sites: positions.map((e) => e.position).sort(),
+          distinct: new Set(positions.map((e) => [e.x, e.y].join(","))).size,
+        };
+      });
+      assert.equal(result.distinct, count);
+      assert.deepEqual(
+        result.sites,
+        count === 4 ? ["3", "3′", "5", "5′"] : ["3", "3′", "5"],
+      );
+    };
+    await checkIodines(4);
     await click("toggle");
-    assert.ok(
-      (await p.locator("#overlay").textContent()).includes("Triiodothyronine"),
+    await checkIodines(3);
+    await click("toggle");
+    await checkIodines(4);
+    await click("toggle");
+    const audit = await p.evaluate(() => {
+      const failure = [];
+      let checked = 0;
+      const inspect = (name, s) => {
+        const statuses = labs.map(([key, , , lo, hi], i) => {
+          const value = Number(fmt(s[key], key));
+          const expected =
+            value < lo
+              ? "Low"
+              : value > hi || (key === "ab" && value === hi)
+                ? "High"
+                : "Normal";
+          if (flag(s[key], labs[i]) !== expected)
+            failure.push([name, s.d, key, value, expected]);
+          return expected;
+        });
+        const [h, x, y, a] = statuses,
+          title = stage(s);
+        if (
+          [
+            "Normal thyroid function",
+            "Euthyroid autoimmunity",
+            "TSH & T4 in range on T4",
+          ].includes(title) &&
+          [h, x, y].some((v) => v !== "Normal")
+        )
+          failure.push([name, s.d, title]);
+        if (title === "Normal thyroid function" && a === "High")
+          failure.push([name, s.d, "anti-TPO"]);
+        if (title === "Overt hypothyroidism" && !(h === "High" && x === "Low"))
+          failure.push([name, s.d, "overt"]);
+        if (
+          title === "Subclinical hypothyroidism" &&
+          !(h === "High" && x === "Normal")
+        )
+          failure.push([name, s.d, "subclinical"]);
+        if (
+          title === "Thyrotoxicosis pattern" &&
+          !(h === "Low" && (x === "High" || y === "High"))
+        )
+          failure.push([name, s.d, "thyrotoxicosis"]);
+        checked++;
+      };
+      for (const scenario of Object.keys(presets))
+        simulate(scenario).forEach((s) => inspect(scenario, s));
+      const presetsChecked = checked;
+      for (const [key, , min, max, , factor] of knobs) {
+        for (const v of [min, max])
+          simulate("healthy", [{ [key]: v / factor }]).forEach((s) =>
+            inspect(key, s),
+          );
+      }
+      const lowT3 = simulate("healthy", [{ conv: 0.4 }])[42];
+      const isolatedHighT3 = { ...lowT3, tsh: 0.05, t4: 1.2, t3: 5.1 };
+      const practice = cases.map(([sc, d]) => stage(simulate(sc)[d]));
+      return {
+        checked,
+        presetsChecked,
+        failure: failure.slice(0, 5),
+        low: stage(lowT3),
+        high: stage(isolatedHighT3),
+        practice,
+      };
+    });
+    assert.equal(audit.presetsChecked, 9130);
+    assert.deepEqual(audit.failure, []);
+    assert.equal(audit.low, "FT3 low");
+    assert.equal(audit.high, "Thyrotoxicosis pattern");
+    assert.deepEqual(audit.practice, [
+      "Euthyroid autoimmunity",
+      "Subclinical hypothyroidism",
+      "Overt hypothyroidism",
+      "Thyrotoxicosis pattern",
+      "TSH & T4 in range on T4",
+    ]);
+    console.log("Lab snapshots checked:", audit.checked);
+    await set("time", 883);
+    assert.equal(await p.locator("#rtsh").textContent(), "4.00");
+    assert.equal(await p.locator("#ftsh").textContent(), "Normal");
+    await set("time", 1242);
+    assert.equal(await p.locator("#rt4").textContent(), "0.90");
+    assert.equal(await p.locator("#ft4").textContent(), "Normal");
+    assert.equal(
+      await p.locator("#stage").textContent(),
+      "Subclinical hypothyroidism",
     );
+    assert.match(await p.locator(".intro").textContent(), /day 1660/);
+    await click("t4");
+    assert.match(await p.locator("#metric").textContent(), /Normal/);
+    await close();
+    await click("sym");
+    assert.match(await p.locator("#inside").textContent(), /free T4 in range/);
+    await close();
+    await set("time", 1660);
     await click("sand");
     await p.selectOption("#preset", "healthy");
     await set("kreserve", 25);
